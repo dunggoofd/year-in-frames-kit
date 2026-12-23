@@ -1,0 +1,110 @@
+{
+  "_how_to_edit": [
+    "This file holds every setting of the reel. Change the values, keep the punctuation (quotes, commas, brackets).",
+    "Most people only change: title, year, flashes. song = leave empty to use whatever audio file is in music/ (none = no music). Everything under 'layout' is the exact wall of the original reel: leave it unless you know why.",
+    "The title is three parts: small words before, one big hand-written word, small words after. {year} is replaced by the year value."
+  ],
+  "title": {"before": "my", "big": "{year}", "after": "in frames"},
+  "year": "2026",
+  "song": "",
+  "music_volume": 1.0,
+  "hero": {
+    "file": "",
+    "start": 0.0,
+    "focus_x": 0.5,
+    "focus_y": 0.5,
+    "_note": "file empty = the one clip in hero/. start = seconds into your face clip. focus_x/focus_y (0 to 1) = which part of the clip to keep when it has to be cropped to 16:9."
+  },
+  "seed": 2026,
+  "_seed_note": "Change seed to any other number to get a different shuffle of your clips across the wall.",
+  "flashes": [
+    {"time": 1.0, "kind": "white", "sound": "whoosh-low", "tile": "B2"},
+    {"time": 1.9, "kind": "burn", "sound": "burn-whoosh", "tile": "B5"},
+    {"time": 2.9, "kind": "white", "sound": "shutter", "tile": "B1"},
+    {"time": 3.6, "kind": "white", "sound": "whoosh-low", "tile": "B5"},
+    {"time": 5.4, "kind": "burn", "sound": "burn-whoosh", "tile": "B2"},
+    {"time": 6.5, "kind": "white", "sound": "whoosh-low", "tile": "B3"},
+    {"time": 9.5, "kind": "white", "sound": "none", "tile": "B4"},
+    {"time": 10.1, "kind": "white", "sound": "whoosh-low", "tile": "B1"}
+  ],
+  "_flashes_note": [
+    "time = seconds on the timeline. These times were set on the beats of the original song (not included). With your song, move them onto its beats.",
+    "kind = white (one bright frame) or burn (orange flash that peaks on the cut). sound = whoosh-low, shutter, burn-whoosh or none.",
+    "tile = which wall tile carries the flash (B1 to B5 are the big bottom row that stays longest). The build moves that tile's nearest cut onto the time you give."
+  ],
+  "sounds": {
+    "whoosh-low": {"file": "sfx/whoosh-low.wav", "peak": 0.698, "volume": 0.62},
+    "shutter": {"file": "sfx/shutter.mp3", "peak": 0.351, "volume": 0.35},
+    "burn-whoosh": {"file": "sfx/burn-whoosh.wav", "peak": 0.501, "volume": 0.9}
+  },
+  "_sounds_note": "peak = seconds into the sound file where it hits; the build lines that moment up with the flash.",
+  "burn_colour": [240, 176, 10],
+  "lut": "lut/look.cube",
+  "hyperframes_version": "0.10.58",
+  "layout": {
+    "canvas": {"width": 1920, "height": 1080, "fps": 30, "duration": 14.0},
+    "title_style": {
+      "font": "fonts/InterDisplay-Bold.otf",
+      "size_px": 58,
+      "letter_spacing_em": -0.04,
+      "centre_y_px": 549,
+      "colour": "#ffffff",
+      "big_font": "fonts/GochiHand-Regular.ttf",
+      "big_size_px": 165,
+      "big_vertical_align_em": -0.16,
+      "big_margin_em": 0.12
+    },
+    "hero_motion": {
+      "plate_size": [2880, 1620],
+      "zoom_towards": [1200.0, 160.0],
+      "zoom_keys": [
+        [0, 1.0],
+        [1, 1.043],
+        [2, 1.085],
+        [3, 1.127],
+        [4, 1.167],
+        [4.5, 1.187],
+        [5, 1.214],
+        [6, 1.248],
+        [8, 1.299],
+        [10, 1.344],
+        [12, 1.376],
+        [14, 1.393],
+        [16, 1.411],
+        [17.7, 1.425]
+      ]
+    },
+    "wall": {
+      "centre": [960.0, 540.0],
+      "power": 1.5,
+      "tiles": [
+        {"id": "T1", "left": 0.0, "top": 10.625, "width": 300.0, "height": 168.75, "cx": 150, "cy": 95, "rounded": false, "k": 0.0298, "exit": 6.833333333333319, "life": 7.033, "video_size": [420, 236], "segments": [0.5, 0.9, 0.5, 0.9, 0.9, 0.8, 0.8, 0.5, 0.333, 0.5, 0.4]},
+        {"id": "T2", "left": 330.0, "top": -38.333, "width": 280.0, "height": 186.667, "cx": 470, "cy": 55, "rounded": false, "k": 0.0238, "exit": 5.433333333333324, "life": 5.633, "video_size": [392, 262], "segments": [1.0, 0.6, 0.7, 1.0, 1.0, 0.3, 1.033]},
+        {"id": "T3", "left": 670.0, "top": 56.875, "width": 260.0, "height": 146.25, "cx": 800, "cy": 130, "rounded": false, "k": 0.0772, "exit": 9.166666666666645, "life": 9.367, "video_size": [364, 204], "segments": [0.6, 1.0, 1.0, 0.8, 0.9, 0.5, 0.9, 0.9, 0.9, 1.1, 0.767]},
+        {"id": "T4", "left": 960.0, "top": -24.375, "width": 300.0, "height": 168.75, "cx": 1110, "cy": 60, "rounded": false, "k": 0.074, "exit": 4.866666666666659, "life": 5.067, "video_size": [420, 236], "segments": [0.5, 1.0, 0.8, 0.6, 1.633, 0.534]},
+        {"id": "T5", "left": 1285.0, "top": 10.0, "width": 270.0, "height": 180.0, "cx": 1420, "cy": 100, "rounded": false, "k": 0.0582, "exit": 8.233333333333315, "life": 8.433, "video_size": [378, 252], "segments": [0.9, 1.0, 1.0, 0.8, 0.7, 1.0, 0.9, 0.6, 0.7, 0.833]},
+        {"id": "T6", "left": 1600.0, "top": -10.0, "width": 320.0, "height": 180.0, "cx": 1760, "cy": 80, "rounded": false, "k": 0.0006, "exit": 7.499999999999983, "life": 7.7, "video_size": [448, 252], "segments": [0.8, 1.0, 0.7, 0.5, 0.9, 0.6, 0.8, 0.8, 0.7, 0.9]},
+        {"id": "M1", "left": 155.0, "top": 178.438, "width": 290.0, "height": 163.125, "cx": 300, "cy": 260, "rounded": false, "k": 0.2962, "exit": 9.63333333333331, "life": 9.833, "video_size": [406, 228], "segments": [0.8, 0.8, 0.5, 0.6, 0.9, 1.0, 0.7, 0.8, 0.6, 0.9, 1.0, 0.5, 0.733]},
+        {"id": "M2", "left": 510.0, "top": 190.0, "width": 220.0, "height": 220.0, "cx": 620, "cy": 300, "rounded": true, "k": 1.6051, "exit": 10.099999999999975, "life": 10.3, "video_size": [308, 308], "segments": [0.6, 0.8, 0.9, 0.5, 0.5, 1.0, 0.5, 0.7, 0.7, 0.8, 0.6, 0.6, 0.8, 0.6, 0.7]},
+        {"id": "M3", "left": 1160.0, "top": 271.25, "width": 280.0, "height": 157.5, "cx": 1300, "cy": 350, "rounded": false, "k": 2.0906, "exit": 10.56666666666664, "life": 10.767, "video_size": [392, 220], "segments": [10.767]},
+        {"id": "M4", "left": 1470.0, "top": 210.0, "width": 300.0, "height": 200.0, "cx": 1620, "cy": 310, "rounded": false, "k": 0.2413, "exit": 11.033333333333305, "life": 11.233, "video_size": [420, 280], "segments": [0.6, 0.5, 0.8, 1.0, 0.7, 1.0, 0.6, 0.7, 1.0, 0.9, 0.6, 0.5, 1.0, 0.7, 0.633]},
+        {"id": "L1", "left": -5.0, "top": 448.0, "width": 230.0, "height": 184.0, "cx": 110, "cy": 540, "rounded": true, "k": 0.154, "exit": 3.8666666666666627, "life": 4.067, "video_size": [322, 258], "segments": [1.0, 0.7, 0.7, 0.5, 1.167]},
+        {"id": "L2", "left": 270.0, "top": 505.625, "width": 300.0, "height": 168.75, "cx": 420, "cy": 590, "rounded": false, "k": 0.6485, "exit": 11.39999999999997, "life": 11.6, "video_size": [420, 236], "segments": [0.7, 0.5, 0.7, 0.9, 0.7, 0.9, 0.9, 0.7, 0.8, 0.5, 0.9, 0.7, 0.7, 0.8, 0.6, 0.6]},
+        {"id": "R1", "left": 1350.0, "top": 455.625, "width": 300.0, "height": 168.75, "cx": 1500, "cy": 540, "rounded": false, "k": 0.62, "exit": 11.966666666666635, "life": 12.167, "video_size": [420, 236], "segments": [3.0, 9.167]},
+        {"id": "R2", "left": 1720.0, "top": 410.0, "width": 220.0, "height": 220.0, "cx": 1830, "cy": 520, "rounded": false, "k": 0.2481, "exit": 2.999999999999999, "life": 3.2, "video_size": [308, 308], "segments": [0.7, 0.9, 0.433, 0.7, 0.467]},
+        {"id": "B1", "left": 60.0, "top": 700.0, "width": 320.0, "height": 180.0, "cx": 220, "cy": 790, "rounded": false, "k": 0.0275, "exit": 12.3333333333333, "life": 12.533, "video_size": [448, 252], "segments": [0.9, 0.9, 0.5, 0.6, 0.8, 0.6, 0.6, 1.0, 0.8, 1.0, 0.5, 0.9, 1.0, 0.7, 1.0, 0.733]},
+        {"id": "B2", "left": 430.0, "top": 658.333, "width": 260.0, "height": 173.333, "cx": 560, "cy": 745, "rounded": false, "k": 1.276, "exit": 12.799999999999965, "life": 13.0, "video_size": [364, 242], "segments": [1.0, 0.5, 0.9, 0.5, 0.8, 0.7, 1.0, 0.7, 0.7, 0.6, 0.9, 0.7, 0.9, 0.9, 0.5, 0.5, 0.7, 0.5]},
+        {"id": "B3", "left": 760.0, "top": 721.25, "width": 280.0, "height": 157.5, "cx": 900, "cy": 800, "rounded": false, "k": 0.9066, "exit": 13.26666666666663, "life": 13.467, "video_size": [392, 220], "segments": [0.6, 0.7, 1.0, 0.9, 0.7, 0.5, 0.7, 0.9, 0.5, 0.7, 0.8, 0.7, 0.6, 0.6, 0.7, 0.9, 0.8, 0.7, 0.467]},
+        {"id": "B4", "left": 1115.0, "top": 719.688, "width": 250.0, "height": 140.625, "cx": 1240, "cy": 790, "rounded": true, "k": 0.9389, "exit": 13.633333333333296, "life": 13.833, "video_size": [350, 196], "segments": [0.7, 0.8, 1.0, 0.6, 0.7, 1.0, 0.9, 0.7, 0.8, 1.0, 0.6, 0.7, 1.0, 0.9, 0.7, 0.8, 0.533, 0.4]},
+        {"id": "B5", "left": 1420.0, "top": 710.0, "width": 320.0, "height": 180.0, "cx": 1580, "cy": 800, "rounded": false, "k": 0.3124, "exit": 13.899999999999961, "life": 14.0, "video_size": [448, 252], "segments": [0.6, 0.7, 0.6, 0.7, 0.5, 0.5, 0.6, 1.0, 0.5, 0.9, 0.6, 0.8, 1.0, 0.8, 0.7, 0.8, 0.7, 0.8, 1.2]},
+        {"id": "E1", "left": -30.0, "top": 913.333, "width": 260.0, "height": 173.333, "cx": 100, "cy": 1000, "rounded": false, "k": 0.0669, "exit": 4.399999999999994, "life": 4.6, "video_size": [364, 242], "segments": [0.9, 0.9, 0.5, 0.9, 0.3, 1.1]},
+        {"id": "E2", "left": 280.0, "top": 925.625, "width": 300.0, "height": 168.75, "cx": 430, "cy": 1010, "rounded": false, "k": 0.0176, "exit": 5.899999999999989, "life": 6.1, "video_size": [420, 236], "segments": [0.7, 0.6, 0.6, 0.9, 0.9, 0.6, 0.8, 0.7, 0.3]},
+        {"id": "E3", "left": 640.0, "top": 879.0, "width": 240.0, "height": 192.0, "cx": 760, "cy": 975, "rounded": false, "k": 0.0858, "exit": 8.69999999999998, "life": 8.9, "video_size": [336, 268], "segments": [0.7, 0.8, 0.7, 0.8, 0.9, 0.9, 0.6, 1.0, 0.7, 1.033, 0.767]},
+        {"id": "E4", "left": 930.0, "top": 925.625, "width": 300.0, "height": 168.75, "cx": 1080, "cy": 1010, "rounded": false, "k": -0.0092, "exit": 6.266666666666654, "life": 6.467, "video_size": [420, 236], "segments": [0.5, 0.6, 0.8, 0.7, 0.9, 1.0, 0.7, 0.3, 0.5, 0.467]},
+        {"id": "E5", "left": 1290.0, "top": 918.333, "width": 260.0, "height": 173.333, "cx": 1420, "cy": 1005, "rounded": false, "k": 0.0105, "exit": 6.566666666666653, "life": 6.767, "video_size": [364, 242], "segments": [0.5, 1.0, 0.7, 0.6, 0.5, 0.6, 1.0, 0.6, 0.3, 0.5, 0.467]},
+        {"id": "E6", "left": 1620.0, "top": 910.0, "width": 320.0, "height": 180.0, "cx": 1780, "cy": 1000, "rounded": false, "k": 0.0088, "exit": 7.199999999999984, "life": 7.4, "video_size": [448, 252], "segments": [0.7, 1.0, 0.9, 0.6, 0.5, 0.9, 0.6, 0.8, 0.533, 0.867]}
+      ]
+    },
+    "finish": {"halation_opacity": 0.15, "video_kbps": 16000}
+  }
+}

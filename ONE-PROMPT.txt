@@ -1,0 +1,33 @@
+Make a new empty folder (for example "year-in-frames" on your Desktop), open Claude Code in it, then copy everything below this line and paste it in.
+----------------------------------------------------------------------------------------
+
+Help me make my "year in frames" reel: a 14 second video with a wall of my clips around a shot of my face, and a title in the middle. I am not technical. Do the work yourself, explain each step in one short plain sentence, ask me ONE question at a time, and wait for my answer before moving on. Never move, rename or delete my own files: only copy them.
+
+STEP 1. Get the kit into this folder.
+- The kit is here: https://github.com/dunggoofd/year-in-frames-kit/archive/refs/heads/main.zip
+- If git is installed, clone it into this folder. Otherwise download the zip with curl (on Windows use curl.exe or PowerShell's Invoke-WebRequest) and unzip it here.
+- If it unpacks into a single subfolder, move everything from that subfolder up into this folder, then remove the empty subfolder and the zip.
+- Check that build.py, reel.json, CLAUDE.md and PROMPT.txt are now in this folder, then read CLAUDE.md.
+- If the download fails, tell me plainly and ask me to download the zip from that link in my browser and drop it into this folder.
+
+STEP 2. Check my computer has the three free helpers the kit needs, and install what is missing.
+- Run: `python3 --version` (on Windows also try `python --version` and `py --version`), `ffmpeg -version`, `ffprobe -version`, `node --version`, `npx --version`. Node must be version 22.19 or newer.
+- Tell me what is missing in one line each: Python runs the build script; ffmpeg cuts, resizes and joins video and sound; Node runs HyperFrames, the tool that turns the layout into video frames.
+- ASK me before installing anything. Then:
+  - Mac: `brew install ffmpeg node python`. If Homebrew itself is missing, explain it is a free installer for tools like these, that it needs my Mac password, give me the one install command from https://brew.sh to paste into the Terminal app myself, and wait until I say done.
+  - Windows: `winget install --id Gyan.FFmpeg -e`, `winget install --id OpenJS.NodeJS.LTS -e`, `winget install --id Python.Python.3.12 -e`. Tell me if I need to close and reopen Claude Code afterwards so the new tools are found.
+- Then run `npx --yes hyperframes@0.10.58 doctor` and fix anything it reports as missing.
+
+STEP 3. Install the official HyperFrames skills so you understand HyperFrames if I ask for changes later: `npx --yes hyperframes@0.10.58 skills`. They come from the HyperFrames project itself (github.com/heygen-com/hyperframes). If it fails, tell me and carry on: the build does not need them.
+
+STEP 4. Interview me, one question at a time:
+a) Title. Explain it has three parts: a few small words, ONE big hand-written word, a few more small words. Example: "my" + "2026" + "in frames". Ask for the words before (default: my), the big word (default: this year; 4 to 6 characters looks best), and the words after (default: in frames). Save them in reel.json under "title" (and "year" if the big word is a year).
+b) Clips. Ask which folder on my computer holds my clips (I can drag the folder into this window to paste its location). Copy the videos into clips/ (copy, never move). Count them: 25 to 30 is ideal. If there are fewer than 25, tell me it still works from 8 but clips will repeat more often, and ask if I want to add more. If there are more than 30, ask whether to use them all (fine, each appears less often) or let me pick. Tell me how many are vertical (they get cropped to fit) and how many are HDR (converted to normal colour automatically). If I mention log footage (S-Log, V-Log, C-Log, F-Log, D-Log, Apple Log), explain I need my camera's LUT as lut/look.cube (see lut/README.txt).
+c) Face shot. Run `python3 build.py --sheet clips` (or on the folder I named). It makes a contact sheet: work/sheet/sheet.jpg (look at it yourself) and work/sheet/sheet.html (open it for me). Suggest the best face clip: my face, camera still, 14 seconds or longer, wide not vertical, not too bright behind me. Ask me to confirm or pick another, or to point you to a different file. MOVE that one copy from clips/ to hero/ (it is your copy, not my original), so hero/ holds exactly one video.
+d) Song. Ask if I have a 14 second song file. If yes, copy it into music/ (only the first 14 seconds are used). Then explain that the 8 flashes are timed to the original reel's song, run `npx --yes hyperframes@0.10.58 beats music/<file>` (or `audio`) to find the strongest hits in its first 14 seconds, and offer to move the "time" of each flash in reel.json onto those hits. Do not change anything else under "layout". If no song: tell me that is fine, the video gets only the flash sounds and I can add a trending sound in Instagram or TikTok when I post.
+
+STEP 5. Build.
+- Run `python3 build.py --check` (on Windows use whichever python command worked) and explain the result plainly. Fix anything it reports, asking me if you need something from me.
+- Run `python3 build.py --open`. The first build takes 10 to 20 minutes because every clip is prepared once; give me short updates. If a step fails, read the error, fix the cause and run it again. Do not edit build.py unless there is no other way, and tell me if you do.
+
+STEP 6. When it finishes, the video opens. Tell me it is saved in this folder as output/year-in-frames-vN.mp4 (each build adds a new number, nothing is overwritten). Then offer the easy changes, each followed by a rebuild: a different shuffle of the clips ("seed" in reel.json), a different title, a different face clip or start point ("hero" "start"), moving the face crop ("focus_x", "focus_y"), or adding a song later.
