@@ -5,8 +5,8 @@ Help me make my "year in frames" reel: a 14 second video with a wall of my clips
 
 STEP 1. Get the kit into this folder.
 - The kit is here: https://github.com/dunggoofd/year-in-frames-kit/archive/refs/heads/main.zip
-- If git is installed, clone it into this folder. Otherwise download the zip with curl (on Windows use curl.exe or PowerShell's Invoke-WebRequest) and unzip it here.
-- If it unpacks into a single subfolder, move everything from that subfolder up into this folder, then remove the empty subfolder and the zip.
+- Download that zip with curl (on Windows use curl.exe or PowerShell's Invoke-WebRequest) and unzip it here. Use the zip even if git is installed.
+- If it unpacks into a single subfolder, move everything from that subfolder (hidden files included) up into this folder, then remove the empty subfolder and the zip.
 - Check that build.py, reel.json, CLAUDE.md and PROMPT.txt are now in this folder, then read CLAUDE.md.
 - If the download fails, tell me plainly and ask me to download the zip from that link in my browser and drop it into this folder.
 
@@ -16,7 +16,7 @@ STEP 2. Check my computer has the three free helpers the kit needs, and install 
 - ASK me before installing anything. Then:
   - Mac: `brew install ffmpeg node python`. If Homebrew itself is missing, explain it is a free installer for tools like these, that it needs my Mac password, give me the one install command from https://brew.sh to paste into the Terminal app myself, and wait until I say done.
   - Windows: `winget install --id Gyan.FFmpeg -e`, `winget install --id OpenJS.NodeJS.LTS -e`, `winget install --id Python.Python.3.12 -e`. Tell me if I need to close and reopen Claude Code afterwards so the new tools are found.
-- Then run `npx --yes hyperframes@0.10.58 doctor` and fix anything it reports as missing.
+- Then run `npx --yes hyperframes@0.10.58 doctor`. Only fix a required check that fails. Ignore the optional notes (Docker, MusicGen, a newer HyperFrames version): the kit does not need them and stays on 0.10.58 on purpose.
 
 STEP 3. Install the official HyperFrames skills so you understand HyperFrames if I ask for changes later: `npx --yes hyperframes@0.10.58 skills`. They come from the HyperFrames project itself (github.com/heygen-com/hyperframes). If it fails, tell me and carry on: the build does not need them.
 
@@ -28,6 +28,6 @@ d) Song. Ask if I have a 14 second song file. If yes, copy it into music/ (only 
 
 STEP 5. Build.
 - Run `python3 build.py --check` (on Windows use whichever python command worked) and explain the result plainly. Fix anything it reports, asking me if you need something from me.
-- Run `python3 build.py --open`. The first build takes 10 to 20 minutes because every clip is prepared once; give me short updates. If a step fails, read the error, fix the cause and run it again. Do not edit build.py unless there is no other way, and tell me if you do.
+- Run `python3 build.py --open`. The first build takes about 5 to 15 minutes (longer on an older computer) because every clip is prepared once; give me short updates. If a step fails, read the error, fix the cause and run it again. Do not edit build.py unless there is no other way, and tell me if you do.
 
 STEP 6. When it finishes, the video opens. Tell me it is saved in this folder as output/year-in-frames-vN.mp4 (each build adds a new number, nothing is overwritten). Then offer the easy changes, each followed by a rebuild: a different shuffle of the clips ("seed" in reel.json), a different title, a different face clip or start point ("hero" "start"), moving the face crop ("focus_x", "focus_y"), or adding a song later.

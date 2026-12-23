@@ -500,6 +500,27 @@ def find_song(cfg):
     return found[0] if found else None
 
 
+DIGITS = {"0": "01110100011001110101110011000101110", "1": "00100011000010000100001000010001110",
+          "2": "01110100010000100010001000100011111", "3": "11110000010000101110000010000111110",
+          "4": "00010001100101010010111110001000010", "5": "11111100001111000001000011000101110",
+          "6": "00110010001000011110100011000101110", "7": "11111000010001000100010000100001000",
+          "8": "01110100011000101110100011000101110", "9": "01110100011000101111000010001001100"}
+
+
+def number_image(n, path, s=4):
+    """White number on a black box as a PPM (no ffmpeg drawtext needed, some ffmpeg builds lack it)."""
+    txt = str(n)
+    w, h = (len(txt) * 6 + 1) * s, 9 * s
+    px = bytearray(w * h * 3)
+    for k, ch in enumerate(txt):
+        for j, bit in enumerate(DIGITS[ch]):
+            if bit == "1":
+                x0, y0 = (1 + k * 6 + j % 5) * s, (1 + j // 5) * s
+                for y in range(y0, y0 + s):
+                    px[(y * w + x0) * 3:(y * w + x0 + s) * 3] = b"\xff" * (3 * s)
+    path.write_bytes(b"P6 %d %d 255\n" % (w, h) + bytes(px))
+
+
 def contact_sheet(folder):
     """work/sheet/sheet.jpg (one grid image, numbered left to right, top to bottom) + sheet.html, to help pick the face clip."""
     out = WORK / "sheet"
@@ -513,8 +534,13 @@ def contact_sheet(folder):
             continue
         n += 1
         thumb = out / f"{n:03d}.jpg"
-        r = subprocess.run([need("ffmpeg"), "-v", "error", "-y", "-ss", f"{i['dur'] * 0.4:.2f}", "-i", str(p), "-frames:v", "1", "-vf",
-                            "scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2", str(thumb)])
+        label = out / f"{n:03d}.ppm"
+        number_image(n, label)
+        r = subprocess.run([need("ffmpeg"), "-v", "error", "-y", "-ss", f"{i['dur'] * 0.4:.2f}", "-i", str(p), "-i", str(label),
+                            "-frames:v", "1", "-filter_complex",
+                            "[0:v]scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2[b];[b][1:v]overlay=6:6",
+                            str(thumb)])
+        label.unlink()
         if r.returncode != 0 or not thumb.exists():
             n -= 1
             continue
